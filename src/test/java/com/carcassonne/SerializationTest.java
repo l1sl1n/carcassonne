@@ -1,3 +1,4 @@
+// Тесты сохранения JSON
 package com.carcassonne;
 
 import com.carcassonne.engine.GameEngine;
