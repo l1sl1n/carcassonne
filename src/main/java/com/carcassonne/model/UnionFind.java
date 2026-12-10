@@ -1,3 +1,4 @@
+// Копирование для теневой проверки
 package com.carcassonne.model;
 
 import java.util.*;
