@@ -1,3 +1,4 @@
+// Улучшенная проверка меплов
 package com.carcassonne.bot;
 
 import com.carcassonne.engine.GameEngine;
