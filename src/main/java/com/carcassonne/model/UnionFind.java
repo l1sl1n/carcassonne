@@ -1,17 +1,29 @@
-// Копирование для теневой проверки
 package com.carcassonne.model;
 
 import java.util.*;
 
+/**
+ * Обобщенная структура «Объединение непересекающихся множеств» (DSU).
+ * Использует объединение по рангу и сжатие путей.
+ */
 public class UnionFind<T> {
     private final Map<T, T> parent = new HashMap<>();
     private final Map<T, Integer> rank = new HashMap<>();
 
+    /**
+     * Добавляет элемент в структуру (создает новое множество).
+     * @param e элемент
+     */
     public void add(T e) {
         parent.putIfAbsent(e, e);
         rank.putIfAbsent(e, 0);
     }
 
+    /**
+     * Находит корень множества с применением сжатия путей.
+     * @param e элемент
+     * @return корень множества
+     */
     public T find(T e) {
         if (!parent.containsKey(e)) { add(e); return e; }
         T p = parent.get(e);
@@ -21,6 +33,10 @@ public class UnionFind<T> {
         return root;
     }
 
+    /**
+     * Объединяет два множества по рангу.
+     * @return true, если объединение произошло
+     */
     public boolean union(T a, T b) {
         T ra = find(a), rb = find(b);
         if (ra.equals(rb)) return false;

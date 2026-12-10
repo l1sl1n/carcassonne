@@ -3,6 +3,9 @@ package com.carcassonne.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Тайл игры Каркассон. Содержит 4 стороны и флаг наличия монастыря.
+ */
 public final class Tile {
     private final int id;
     private final TileSide[] sides;
@@ -18,6 +21,11 @@ public final class Tile {
     public boolean hasMonastery() { return monastery; }
     public TileSide side(Direction d) { return sides[d.ordinal()]; }
 
+    /**
+     * Поворачивает тайл на заданное количество раз (90 градусов за раз).
+     * @param times количество поворотов (0-3)
+     * @return новый повернутый тайл
+     */
     public Tile rotate(int times) {
         int r = ((times % 4) + 4) % 4;
         TileSide[] out = new TileSide[4];

@@ -1,4 +1,3 @@
-// Финальный подсчет очков за незавершенные объекты
 package com.carcassonne.engine;
 
 import com.carcassonne.model.*;
@@ -6,6 +5,10 @@ import com.carcassonne.model.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Движок игры. Управляет ходами, проверяет валидность и считает очки.
+ * Не выводит ничего в консоль (отделен от вывода).
+ */
 public class GameEngine {
     private final GameState state;
     private final TileDeck deck;
@@ -37,6 +40,10 @@ public class GameEngine {
         return e;
     }
 
+    /**
+     * Возвращает множество допустимых координат для текущего тайла.
+     * @return множество позиций
+     */
     public Set<Position> validPlacements() {
         return over || currentTile == null ? Set.of() : state.board().validPlacements(currentTile);
     }
@@ -62,6 +69,11 @@ public class GameEngine {
         return state.meeples().stream().noneMatch(m -> shadow.find(m.segment()).equals(root));
     }
 
+    /**
+     * Выполняет ход игрока (установка тайла и опционально мепла).
+     * @param move объект хода
+     * @throws IllegalArgumentException если ход недопустим
+     */
     public void playMove(Move move) {
         if (over || currentTile == null) throw new IllegalStateException("Game is over");
         if (!state.board().isEmpty(move.position()))
@@ -83,6 +95,9 @@ public class GameEngine {
         advanceTurn();
     }
 
+    /**
+     * Пропускает текущий тайл, если его некуда поставить.
+     */
     public void discardCurrentTile() {
         if (over) throw new IllegalStateException("Game is over");
         events.add(new GameEvent(EventType.TILE_DISCARDED, "Discarded tile " + (currentTile == null ? -1 : currentTile.id())));
@@ -159,6 +174,9 @@ public class GameEngine {
         }
     }
 
+    /**
+     * Запускает финальный подсчет очков за незавершенные объекты и поля.
+     */
     public void finalScoring() {
         Set<SegmentKey> seen = new HashSet<>();
         for (SegmentKey seg : new ArrayList<>(state.uf().components().keySet())) {

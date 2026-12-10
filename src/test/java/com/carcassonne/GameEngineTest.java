@@ -49,4 +49,22 @@ class GameEngineTest {
         e.playMove(Move.simple(new Position(0, 0), 0));
         assertEquals(t0 + 1, e.state().turn());
     }
+    @Test void cannotPlaceMeepleOnOccupiedFeature() {
+        GameEngine e = make();
+        e.playMove(new Move(new Position(0, 0), 0, FeatureType.FIELD, Direction.NORTH));
+        assertThrows(IllegalArgumentException.class, () ->
+                e.playMove(new Move(e.validPlacements().iterator().next(), 0, FeatureType.FIELD, Direction.SOUTH)));
+    }
+
+    @Test void discardTileAdvancesTurn() {
+        GameEngine e = make();
+        int t = e.state().turn();
+        e.discardCurrentTile();
+        assertEquals(t + 1, e.state().turn());
+    }
+
+    @Test void validPlacementsNotEmptyAtStart() {
+        GameEngine e = make();
+        assertFalse(e.validPlacements().isEmpty());
+    }
 }

@@ -11,6 +11,10 @@ import java.util.*;
 
 public class ConsoleApp {
     public static void main(String[] args) throws Exception {
+        if (args.length > 0 && args[0].equals("tournament")) {
+            com.carcassonne.engine.Tournament.run(1000);
+            return;
+        }
         long seed = args.length > 0 ? Long.parseLong(args[0]) : 42L;
         boolean bot = args.length > 1 && args[1].equals("bot");
 
