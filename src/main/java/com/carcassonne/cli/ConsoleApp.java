@@ -1,3 +1,4 @@
+// Команда сохранения игры
 package com.carcassonne.cli;
 
 import com.carcassonne.bot.GreedyBot;
