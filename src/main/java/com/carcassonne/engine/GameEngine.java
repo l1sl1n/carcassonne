@@ -1,3 +1,4 @@
+// Финальный подсчет очков за незавершенные объекты
 package com.carcassonne.engine;
 
 import com.carcassonne.model.*;
